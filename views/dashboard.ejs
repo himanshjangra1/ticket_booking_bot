@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.8em;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #e0f2f1;
+    }
+
+    .status-open {
+      color: #ff9800;
+      font-weight: bold;
+    }
+
+    .status-in-progress {
+      color: #2196F3;
+      font-weight: bold;
+    }
+
+    .status-closed {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 5px 10px;
+      margin: 2px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: white;
+    }
+
+    form button:nth-child(1) { background-color: #2196F3; } /* Assign */
+    form button:nth-child(2) { background-color: #4CAF50; } /* Close */
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      th, td {
+        padding: 10px;
+      }
+      tr {
+        margin-bottom: 15px;
+        border-bottom: 2px solid #ddd;
+      }
+      th {
+        background-color: transparent;
+        color: #4CAF50;
+        font-weight: bold;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>🎟 Ticket Dashboard</header>
+  <div class="container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Issue</th>
+          <th>Status</th>
+          <th>Assigned To</th>
+          <th>Notes</th>
+          <th>Created At</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% tickets.forEach(ticket => { %>
+        <tr>
+          <td><%= ticket._id %></td>
+          <td><%= ticket.username %></td>
+          <td><%= ticket.issue %></td>
+          <td class="status-<%= ticket.status.replace(' ', '-') %>"><%= ticket.status %></td>
+          <td><%= ticket.assignedTo || "-" %></td>
+          <td><%= ticket.notes || "-" %></td>
+          <td><%= ticket.createdAt.toLocaleString() %></td>
+          <td>
+            <% if(ticket.status !== 'closed'){ %>
+              <form action="/assign/<%= ticket._id %>" method="POST" style="display:inline;">
+                <button type="submit">Assign to Me</button>
+              </form>
+              <form action="/close/<%= ticket._id %>" method="POST" style="display:inline;">
+                <button type="submit">Close</button>
+              </form>
+            <% } else { %>
+              <span>✅ Closed</span>
+            <% } %>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
+
